@@ -1,0 +1,61 @@
+# The whole thing on your computer: PostgreSQL 16, the labtrack-db schema with its small seed, and this API.
+#
+# It expects the repository labtrack-db next to this one:
+#
+#   projects/
+#     labtrack-api/     <- you are here
+#     labtrack-db/      <- git clone https://github.com/juanbezerra1/labtrack-db.git
+#
+#   docker compose up --build -d          start everything in the background
+#   docker compose ps                     wait until "api" is healthy, then open http://localhost:8000/docs
+#   docker compose logs setup             what the schema and seed step did
+#   docker compose down -v                stop it and delete the database
+#
+# (Not `up --wait`: the "setup" service is meant to exit, and `--wait` can report that as a failure.)
+#
+# The API key of this demo is public (it is in this file): do not publish the port of a computer that matters.
+# LABTRACK_API_KEYS=name:write:a-long-key docker compose up --build -d   uses your own.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: labtrack
+      POSTGRES_PASSWORD: labtrack
+      POSTGRES_DB: labtrack
+    volumes:
+      - labtrack-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U labtrack -d labtrack"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Runs once and stops: the schema and the seed come from the sibling labtrack-db checkout.
+  setup:
+    image: python:3.12-slim
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      LABTRACK_DSN: postgresql://labtrack:labtrack@db:5432/labtrack
+      LABTRACK_ROOT: /labtrack-db
+      PYTHONPATH: /labtrack-db/src
+    volumes:
+      - ../labtrack-db:/labtrack-db:ro
+      - ./scripts/compose-setup.sh:/compose-setup.sh:ro
+    command: ["sh", "/compose-setup.sh"]
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    environment:
+      LABTRACK_DSN: postgresql://labtrack:labtrack@db:5432/labtrack
+      LABTRACK_API_KEYS: ${LABTRACK_API_KEYS:-demo:write:demo-key-change-me-0000}
+    ports:
+      - "${LABTRACK_API_PORT:-8000}:8000"
+
+volumes:
+  labtrack-data:
