@@ -284,10 +284,10 @@ asks for `/studies` with and without a key.
 ## Limits
 
 * The data is synthetic and so are the numbers. Nothing here is a result.
-* **Not run by me:** I wrote this where there is no Docker daemon and no GitHub Actions. The compose file passes
-  `docker compose config` and the steps of its setup script were run by hand against a PostgreSQL, but the images were
-  never built, and the workflow `ci.yml` (including the job `docker`) had not run when I published it. I have run the
-  tests only on Linux, never on Windows. If the first run of the CI is red, that is the likely reason.
+* **What ran where.** I wrote this where there is no Docker daemon. The compose file passed `docker compose config` and
+  the steps of its setup script were run by hand against a PostgreSQL, but I never built the images myself. The workflow
+  `ci.yml` ran on GitHub for the first time on 27 November 2026, on the first commit, and the run is green, the job `docker`
+  (the image builds and the stack answers) included. I have run the tests only on Linux, never on Windows.
 * The CI tests the API against the `main` branch of labtrack-db, not against a pinned version: a change there can turn
   this repository red.
 * Not every table has write routes. Participants, enrollments, sessions, recordings and trials do; researchers, devices
