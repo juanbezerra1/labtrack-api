@@ -133,7 +133,7 @@ FastAPI at all (it needs 3.11), which is why the continuous integration tests th
 [`docker-compose.yml`](../docker-compose.yml) loads the schema and the seed and then exits, with success. `--wait` can
 report that exit as a failure, so the stack starts with `up -d` and the CI polls `/health`. I could not run Docker where
 I wrote this: the file passes `docker compose config`, and the steps of the setup script were run by hand against a
-PostgreSQL, but the job `docker` in the CI is the first real run.
+PostgreSQL, so the job `docker` in the CI was the first real run. It ran on 27 November 2026 and passed.
 
 ## A check on the tests themselves
 

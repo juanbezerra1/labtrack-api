@@ -286,10 +286,11 @@ pede `/studies` com e sem chave.
 ## Limites
 
 * Os dados são sintéticos e os números também. Nada aqui é resultado.
-* **Não rodado por mim:** escrevi isto num lugar sem daemon do Docker e sem GitHub Actions. O arquivo do compose passa no
-  `docker compose config` e os passos do script de preparação foram executados à mão contra um PostgreSQL, mas as imagens
-  nunca foram construídas, e o fluxo `ci.yml` (incluindo o job `docker`) ainda não tinha rodado quando eu publiquei. Só
-  rodei os testes no Linux, nunca no Windows. Se a primeira execução do CI vier vermelha, esse é o motivo provável.
+* **O que rodou onde.** Escrevi isto num lugar sem daemon do Docker. O arquivo do compose passou no `docker compose
+  config` e os passos do script de preparação foram executados à mão contra um PostgreSQL, mas eu mesmo nunca construí as
+  imagens. O fluxo `ci.yml` rodou no GitHub pela primeira vez em 27 de novembro de 2026, no primeiro commit, e a execução
+  está verde, o job `docker` (a imagem constrói e a pilha responde) inclusive. Só rodei os testes no Linux, nunca no
+  Windows.
 * O CI testa a API contra a branch `main` do labtrack-db, não contra uma versão fixa: uma mudança lá pode deixar este
   repositório vermelho.
 * Nem toda tabela tem rotas de escrita. Participantes, inscrições, sessões, gravações e tentativas têm; pesquisadores,
