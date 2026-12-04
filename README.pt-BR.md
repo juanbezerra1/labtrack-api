@@ -13,6 +13,21 @@ contra um PostgreSQL de verdade e que eu já vi falhar de propósito.
 
 English: [README.md](README.md)
 
+O que a API responde quando uma reserva se sobrepõe a outra na mesma sala: o PostgreSQL recusa a linha e a
+API transforma o nome da restrição neste documento (mais respostas
+[mais abaixo](#quando-o-banco-diz-não)):
+
+```json
+{
+  "type": "urn:labtrack-api:problem:room-already-booked",
+  "title": "The room is already booked at that time",
+  "status": 409,
+  "detail": "Key (room, during)=(R05, [\"2026-12-04 12:30:00+00\",\"2026-12-04 14:00:00+00\")) conflicts with existing key (room, during)=(R05, [\"2026-12-04 12:00:00+00\",\"2026-12-04 13:30:00+00\")).",
+  "instance": "/sessions",
+  "constraint": "session_room_no_overlap"
+}
+```
+
 ## Visão geral
 
 | | |
