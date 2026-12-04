@@ -13,6 +13,21 @@ seen fail on purpose.
 
 Português: [README.pt-BR.md](README.pt-BR.md)
 
+What the API answers when a booking overlaps another one in the same room: PostgreSQL refuses the row, and
+the API turns the name of the constraint into this document (more answers
+[further down](#when-the-database-says-no)):
+
+```json
+{
+  "type": "urn:labtrack-api:problem:room-already-booked",
+  "title": "The room is already booked at that time",
+  "status": 409,
+  "detail": "Key (room, during)=(R05, [\"2026-12-04 12:30:00+00\",\"2026-12-04 14:00:00+00\")) conflicts with existing key (room, during)=(R05, [\"2026-12-04 12:00:00+00\",\"2026-12-04 13:30:00+00\")).",
+  "instance": "/sessions",
+  "constraint": "session_room_no_overlap"
+}
+```
+
 ## At a glance
 
 | | |

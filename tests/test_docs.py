@@ -224,7 +224,7 @@ def test_the_problem_documents_in_the_readmes_are_what_the_api_gives() -> None:
             assert problem.get("constraint", "") == constraint
             assert problem["instance"].startswith("/")
             shown += 1
-    assert shown == 6  # three in each language
+    assert shown == 8  # four in each language: the one at the top of the page and the three of the section
 
 
 # ---------------------------------------------------------------------------------------------------------------
